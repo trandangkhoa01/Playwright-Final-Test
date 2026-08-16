@@ -1,10 +1,9 @@
 [
     {
-        "fullname": "Dang Khoa",
-        "status": "new"
-    },
-    {
-        "fullname": "Admin User",
-        "status": "current"
+        "id": "6a8038566ef7932bbf1cadec",
+        "username": "Danos",
+        "name": "Tran Dang Khoa",
+        "role": "customer",
+        "avatar": null
     }
 ]

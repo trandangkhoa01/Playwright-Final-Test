@@ -1,39 +1,33 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from 'dotenv';
 
-/**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+dotenv.config({ path: 'token.env' });
 
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
 export default defineConfig({
-  testDir: './tests',
-  /* Run tests in files in parallel */
-  fullyParallel: true,
-  /* Fail the build on CI if you accidentally left test.only in the source code. */
-  forbidOnly: !!process.env.CI,
-  /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
-  /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
-  /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html', { outputFolder: './reports/playwright-report' }], ["allure-playwright", { resultsDir: './reports/allure-results' }]],
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-  use: {
-    baseURL: 'https://testing.platformforge.dev/login',
-    headless: !!process.env.CI,
-    trace: 'on-first-retry',
-  },
+    testDir: './tests',
+    fullyParallel: true,
+    forbidOnly: !!process.env.CI,
+    retries: process.env.CI ? 2 : 0,
+    workers: process.env.CI ? 1 : undefined,
 
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+    reporter: [
+        ['html', { outputFolder: './reports/playwright-report' }],
+        ['allure-playwright', { resultsDir: './reports/allure-results' }],
+    ],
+
+    use: {
+        baseURL: 'https://testing.platformforge.dev',
+        headless: !!process.env.CI,
+        trace: 'on-first-retry',
+        extraHTTPHeaders: {
+            Authorization: `Bearer ${process.env.API_TOKEN}`,
+        },
     },
-  ],
+
+    projects: [
+        {
+            name: 'chromium',
+            use: { ...devices['Desktop Chrome'] },
+        },
+    ],
 });

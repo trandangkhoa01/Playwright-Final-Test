@@ -1,0 +1,10 @@
+[
+    {
+        "productname": "Kính mát",
+         "action" : "add"
+    },
+    {
+        "productname": "Quần jeans",
+        "action" : "view"
+    }
+]

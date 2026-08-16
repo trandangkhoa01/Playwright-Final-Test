@@ -2,6 +2,7 @@ import { BasePage } from '@page-objects/base.page';
 import { LoginPage } from '@page-objects/login-page.page';
 import { HomePage } from '@page-objects/home-page.page';
 import {ProfilePage} from '@page-objects/profile-page.page';
+import { CartPage } from '@page-objects/cart-page.page';
 import { type test as base } from '@playwright/test';
 
 export type PageFixtures = {
@@ -9,6 +10,7 @@ export type PageFixtures = {
     loginPage: LoginPage;
     homePage: HomePage;
     profilePage: ProfilePage;
+    cartPage: CartPage;
 
 };
 
@@ -32,6 +34,9 @@ export const pageFixtures: ExtendParams[0] = {
     },
     profilePage: async ({ page }, use) => {
         await use(new ProfilePage(page));
+    },
+    cartPage: async ({ page }, use) => {
+        await use(new CartPage(page));
     }
 
 };

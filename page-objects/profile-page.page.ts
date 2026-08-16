@@ -6,23 +6,23 @@ export class ProfilePage extends BasePage {
         super(page);
     }
 
-    private readonly userNameInput = this.page.getByTestId('profile-name');
+    private readonly fullnameInput = this.page.getByTestId('profile-name');
     private readonly saveButton = this.page.getByTestId('profile-save');
 
-    async fillUserName(userName: string){
-        await this.enterText(this.userNameInput, userName);
+    async fillFullname(fullName: string){
+        await this.enterText(this.fullnameInput, fullName);
     }
 
-    async clickSave(){
+    async clickOnSaveButton(){
         await this.clickOnElement(this.saveButton);
     }
 
-    async getUserNameInputValue(): Promise<string> {
-        return await this.getInputValue(this.userNameInput);
+    async getFullnameInputValue(): Promise<string> {
+        return await this.getInputValue(this.fullnameInput);
     }
 
-    async updateUserName(userName: string) {
-        await this.fillUserName(userName);
-        await this.clickSave();
+    async updateFullname(fullName: string) {
+        await this.fillFullname(fullName);
+        await this.clickOnSaveButton();
     }   
 }
