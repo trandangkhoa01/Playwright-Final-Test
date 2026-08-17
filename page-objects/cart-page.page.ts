@@ -9,6 +9,7 @@ export class CartPage extends BasePage {
     private readonly cartItemGridSection = this.page.locator('div.cart-items');
     private readonly cartItemCards = this.cartItemGridSection.locator('div.cart-item');
     private readonly cartItemTitle = this.cartItemCards.locator('h3.item-name');
+    private readonly checkoutButton = this.page.locator('button.checkout-btn');
 
     async getCartItemCardsCount(): Promise<number> {
         await this.waitForElementToBeVisible(this.cartItemGridSection);
@@ -26,4 +27,8 @@ export class CartPage extends BasePage {
         return false;
     }
 
+    async clickOnCheckoutButton() {
+        await this.waitForElementToBeVisible(this.checkoutButton);
+        await this.clickOnElement(this.checkoutButton);
+    }   
 }

@@ -1,10 +1,11 @@
 [
-    {
-        "productname": "Kính mát",
-         "action" : "add"
-    },
-    {
-        "productname": "Quần jeans",
-        "action" : "view"
-    }
+    
+{
+    "productId": "6a7a9e86e2d153db06c00d91", 
+    "name": "Kính mát", 
+    "price": 249000, 
+    "emoji": "🕶️", 
+    "quantity": 1,
+    "status": "add"
+}
 ]
