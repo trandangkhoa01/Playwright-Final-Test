@@ -12,7 +12,7 @@ test.describe('Checkout Page Tests', () => {
     var checkoutInformation = checkouts.find(checkout => checkout.paymentmethod === 'Cash on Delivery (COD)') || {fullname : '' , address: '', phone: '', paymentmethod: ''};
     var product = products.find(product => product.status === 'add')|| { productId : '', name : '', price : 0, emoji : '', quantity : 0};
 
-    test.beforeEach('Navigate to the homepage', async ({ page, loginPage, homePage, cartPage }) => {
+    test.beforeEach('Navigate to the homepage', async ({ page, loginPage, homePage}) => {
         await allure.step('Step 1: Navigate to the login page', async () => {
             await loginPage.openUrl();
         });
