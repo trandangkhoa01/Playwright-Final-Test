@@ -23,7 +23,7 @@ test.describe('Homepage Tests - Customer role', () => {
         });
     });
 
-    test('CUSTOMER - Verify cart item count increase after adding product to cart successfully', { tag: "@addToCart" }, async ({ page, homePage, cartPage }) => {
+    test('CUSTOMER - Verify cart item count increase after adding product to cart successfully', { tag: ["@addToCart" , "@customer"] }, async ({ page, homePage, cartPage }) => {
         var currentCartCount = 0;
 
         await allure.step('Step 1: Get current cart item count', async () => {

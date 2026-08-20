@@ -27,7 +27,7 @@ test.describe('Checkout Page Tests', () => {
         });
     });
 
-    test('Customer - Verify checkout successfully with valid receiver information', { tag: "@checkout" }, async ({ page, cartPage, checkoutPage, request }) => {
+    test('Customer - Verify checkout successfully with valid receiver information', { tag: ["@checkout" , "@customer"] }, async ({ page, cartPage, checkoutPage, request }) => {
 
         await allure.step('Step 1: Add product to cart via API', async () => {
             const cartApi = new CartApi(request);

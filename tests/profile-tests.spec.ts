@@ -27,7 +27,7 @@ test.describe('Profile Tests', () => {
         });
     });
 
-    test('Customer - view profile', { tag: "@viewProfile" }, async ({ page, profilePage }) => {
+    test('Customer - view profile', { tag: ["@viewProfile", "@customer"] }, async ({ page, profilePage }) => {
 
         await allure.step('Step 1: Verify profile page is displayed', async () => {
             expect(page).toHaveURL('/profile');
@@ -41,7 +41,7 @@ test.describe('Profile Tests', () => {
         });
     });    
 
-    test('Customer - update profile information', { tag: "@updateProfile" }, async ({ page, profilePage, request }) => {
+    test('Customer - update profile information', { tag: ["@updateProfile", "@customer"] }, async ({ page, profilePage, request }) => {
         
         await allure.step('Step 2: Update user fullname', async () => {
             await profilePage.updateFullname(newProfileInfo.name);
